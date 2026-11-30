@@ -5,6 +5,12 @@ os.environ.setdefault("TF_ENABLE_ONEDNN_OPTS", "0")
 
 from pathlib import Path
 
+import tensorflow as tf
+
+# The stepper tests compare numpy against Keras at 1e-4. On NVIDIA GPUs, TF32 matmuls
+# drift by ~2e-3, so use full float32 precision in tests (serving runs on CPU anyway).
+tf.config.experimental.enable_tensor_float32_execution(False)
+
 import pytest
 
 FIXTURE_DATA = Path(__file__).parent / "fixtures" / "raw"
