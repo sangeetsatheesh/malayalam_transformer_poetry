@@ -4,8 +4,13 @@ Run it with --model lstm on the LSTM run too, so both numbers come from the same
 
 import argparse
 import json
+import os
 import time
 from pathlib import Path
+
+# One thread, like the serving unit, set before numpy/keras are imported.
+for _name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "TF_NUM_INTRAOP_THREADS", "TF_NUM_INTEROP_THREADS"):
+    os.environ.setdefault(_name, "1")
 
 import numpy as np
 
@@ -38,7 +43,7 @@ def benchmark(run: Path, kind: str, seed: str, n: int, machine: str) -> dict:
         text = generate(stepper, vocab, POET, seed, length=LENGTH, guard=guard, rng=rng)
         seconds += time.perf_counter() - t0
         chars += len(text)
-    return {"chars_per_s": chars / seconds, "machine": machine}
+    return {"chars_per_s": chars / seconds, "machine": machine, "threads": 1}
 
 
 def main(argv=None) -> int:

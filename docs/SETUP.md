@@ -38,6 +38,8 @@ python compare.py --lstm ~/malayalam_poetry/models/lstm-v2 --transformer models/
 the speeds are comparable. It takes `--machine`, `--n` and `--seed` (default `പൂവ്`, which
 must be in the run's vocabulary).
 
+Early stopping uses each model's own validation windows (512 characters for the transformer, 256 for the LSTM), while final scoring and sweep selection both use `evaluate.py`'s 256-character windows.
+
 ## 3. Run the service
 
 The LSTM service listens on 8090 and the transformer service on 8091, side by side:

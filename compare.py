@@ -7,6 +7,8 @@ import re
 import sys
 from pathlib import Path
 
+from poetry.generate import SAMPLE_SEEDS
+
 TIE = 0.005  # relative difference under 0.5% is a tie
 SAMPLE_HEADER = re.compile(r"^## (.+?) · (.*)$", re.MULTILINE)
 
@@ -103,8 +105,12 @@ def build(lstm_dir: Path, tf_dir: Path) -> dict:
     buckets = bucket_labels(lstm["eval"])
     if buckets != bucket_labels(tf["eval"]):
         raise ComparisonError("the context buckets differ between the two models")
-    if lstm["samples"].keys() != tf["samples"].keys():
-        raise ComparisonError("the two samples.txt files do not cover the same poets and seeds")
+    seed = SAMPLE_SEEDS[0]
+    poets = list(dict.fromkeys(poet for poet, _ in lstm["samples"]))
+    for poet in poets:
+        for name, m in models.items():
+            if (poet, seed) not in m["samples"]:
+                raise ComparisonError(f"{name} samples.txt has no sample for {poet} with the seed {seed}")
 
     rows = []
     for key, label, better, get in METRICS:
@@ -140,8 +146,9 @@ def build(lstm_dir: Path, tf_dir: Path) -> dict:
         },
         "baselines": lstm["eval"]["baselines"],
         "samples": [
-            {"poet": poet, "seed": seed, "lstm": text, "transformer": tf["samples"][(poet, seed)]}
-            for (poet, seed), text in lstm["samples"].items()
+            {"poet": poet, "seed": seed, "lstm": lstm["samples"][(poet, seed)],
+             "transformer": tf["samples"][(poet, seed)]}
+            for poet in poets
         ],
     }
 

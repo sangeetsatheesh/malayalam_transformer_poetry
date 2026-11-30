@@ -94,6 +94,14 @@ def test_speed_benchmark_writes_json(tiny_transformer_run, seed, tmp_path):
     )
     assert rc == 0
     data = json.loads(out.read_text(encoding="utf-8"))
-    assert set(data) == {"chars_per_s", "machine"}
+    assert set(data) == {"chars_per_s", "machine", "threads"}
+    assert data["threads"] == 1
     assert data["machine"] == "test box"
     assert data["chars_per_s"] > 0
+
+
+def test_benchmark_pins_single_thread_env():
+    import os
+    _load_benchmark()
+    for name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "TF_NUM_INTRAOP_THREADS", "TF_NUM_INTEROP_THREADS"):
+        assert os.environ[name] == "1"

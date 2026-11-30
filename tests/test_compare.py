@@ -3,6 +3,7 @@ import json
 import pytest
 
 from compare import main
+from poetry.generate import SAMPLE_SEEDS
 
 BUCKETS = [(0, 1), (1, 4)]
 
@@ -30,7 +31,8 @@ def write_model(folder, version, *, val_bpc=2.0, train_bpc=1.5, top1=0.5, top5=0
     dump("metrics.json", metrics)
     dump("speed.json", {"chars_per_s": chars_per_s, "machine": "laptop"})
     dump("sweep.json", [{"name": "a", "val_bpc": val_bpc}])
-    samples = samples or {("ezhuthachan", "പൂവ്"): f"{version} one", ("ulloor", "അമ്മ"): f"{version} two"}
+    samples = samples or {("ezhuthachan", "പൂവ്"): f"{version} one", ("ezhuthachan", "അമ്മ"): f"{version} extra",
+                          ("ulloor", "പൂവ്"): f"{version} two"}
     (folder / "samples.txt").write_text(
         "\n".join(f"## {p} · {s}\n{t}\n" for (p, s), t in samples.items()), encoding="utf-8")
 
@@ -91,10 +93,22 @@ def test_refuses_mismatched_split(tmp_path):
     assert code == 2
 
 
-def test_samples_pair_same_poet_and_seed(tmp_path):
+def test_one_sample_per_poet_with_first_seed_paired(tmp_path):
     # transformer file lists them in the opposite order; pairing must follow poet and seed
-    rev = {("ulloor", "അമ്മ"): "T two", ("ezhuthachan", "പൂവ്"): "T one"}
+    rev = {("ulloor", "പൂവ്"): "T two", ("ezhuthachan", "അമ്മ"): "T extra", ("ezhuthachan", "പൂവ്"): "T one"}
     code, r = run(tmp_path, {}, {"samples": rev})
     got = {(s["poet"], s["seed"]): (s["lstm"], s["transformer"]) for s in r["samples"]}
-    assert got[("ezhuthachan", "പൂവ്")] == ("lstm-v2 one", "T one")
-    assert got[("ulloor", "അമ്മ")] == ("lstm-v2 two", "T two")
+    assert got == {
+        ("ezhuthachan", SAMPLE_SEEDS[0]): ("lstm-v2 one", "T one"),
+        ("ulloor", SAMPLE_SEEDS[0]): ("lstm-v2 two", "T two"),
+    }
+
+
+@pytest.mark.parametrize("side", ["lstm", "transformer"])
+def test_refuses_poet_missing_first_seed(tmp_path, capsys, side):
+    bad = {("ezhuthachan", "പൂവ്"): "x", ("ulloor", "അമ്മ"): "y"}
+    kw = {"samples": bad}
+    code, r = run(tmp_path, kw if side == "lstm" else {}, kw if side == "transformer" else {})
+    assert code == 2
+    assert r is None
+    assert "ulloor" in capsys.readouterr().err
