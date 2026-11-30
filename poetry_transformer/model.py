@@ -34,6 +34,10 @@ class PositionEmbedding(L.Layer):
         )
 
     def call(self, x):
+        if x.shape[1] is not None and x.shape[1] > self.context:
+            raise ValueError(
+                f"Input length T={x.shape[1]} exceeds the model context of {self.context}"
+            )
         steps = ops.shape(x)[1]
         return x + self.embeddings[None, :steps, :]
 
@@ -166,8 +170,11 @@ def build_transformer(
     x = L.LayerNormalization(epsilon=LN_EPSILON, name="final_ln")(x)
     logits = L.Dense(vocab_size, name="logits")(x)
     model = keras.Model([chars, poet], logits, name="poet_transformer")
+    optimizer = keras.optimizers.AdamW(lr, weight_decay=0.01, clipnorm=1.0)
+    # Decay only kernels: not LayerNorm gamma/beta, biases or embeddings.
+    optimizer.exclude_from_weight_decay(var_names=["gamma", "beta", "bias", "embeddings"])
     model.compile(
-        optimizer=keras.optimizers.AdamW(lr, weight_decay=0.01, clipnorm=1.0),
+        optimizer=optimizer,
         loss=keras.losses.SparseCategoricalCrossentropy(from_logits=True),
     )
     return model

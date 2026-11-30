@@ -1,5 +1,6 @@
 import keras
 import numpy as np
+import pytest
 
 from poetry_transformer.model import build_transformer
 
@@ -86,3 +87,19 @@ def test_save_load_roundtrip(tmp_path):
     np.testing.assert_allclose(
         m.predict([x, poet], verbose=0), loaded.predict([x, poet], verbose=0), atol=1e-5
     )
+
+
+def test_weight_decay_skips_norms_biases_and_embeddings():
+    m = _tiny()
+    opt = m.optimizer
+    block = m.get_layer("block_0")
+    assert not opt._use_weight_decay(block.ln1.gamma)
+    assert not opt._use_weight_decay(block.attn.q_bias)
+    assert not opt._use_weight_decay(m.get_layer("char_embedding").embeddings)
+    assert opt._use_weight_decay(block.attn.q_kernel)
+
+
+def test_input_longer_than_context_is_a_clear_error():
+    m = _tiny()
+    with pytest.raises(ValueError, match=r"17.*context.*16|context.*16.*17"):
+        m.predict([_chars(17), np.zeros(1, "int32")], verbose=0)
