@@ -2,3 +2,23 @@ import os
 
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
 os.environ.setdefault("TF_ENABLE_ONEDNN_OPTS", "0")
+
+from pathlib import Path
+
+import pytest
+
+FIXTURE_DATA = Path(__file__).parent / "fixtures" / "raw"
+
+
+@pytest.fixture(scope="session")
+def fixture_data():
+    return FIXTURE_DATA
+
+
+@pytest.fixture(scope="session")
+def tiny_transformer_run(tmp_path_factory, fixture_data):
+    import train
+
+    out = tmp_path_factory.mktemp("tiny_run")
+    train.run(["--tiny", "--data", str(fixture_data), "--out", str(out)])
+    return out
