@@ -1,0 +1,24 @@
+[Unit]
+Description=Malayalam poetry transformer demo API
+After=network.target
+
+[Service]
+User=poetry-transformer-demo
+Environment=POETRY_ARTIFACTS=/opt/poetry-transformer-demo/models/current
+WorkingDirectory=/opt/poetry-transformer-demo/app
+ExecStart=/opt/poetry-transformer-demo/venv/bin/uvicorn poetry_transformer.serve:app --host 127.0.0.1 --port 8091 --workers 1
+Environment=OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 TF_NUM_INTRAOP_THREADS=1 TF_NUM_INTEROP_THREADS=1
+Restart=on-failure
+RestartSec=5
+CPUQuota=200%
+MemoryMax=3G
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+PrivateDevices=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

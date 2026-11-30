@@ -1,0 +1,9 @@
+# Serving on CPU (PC in WSL2 for testing, the Ubuntu laptop in production)
+# Shared data, vocab, guard, generation and service. A local checkout also works:
+#   -e ../malayalam_poetry
+malayalam-poetry @ git+https://github.com/sangeetsatheesh/malayalam_poetry@v2.0.0
+tensorflow-cpu==2.21.0
+keras==3.15.1
+numpy==2.5.5
+fastapi==0.165.0
+uvicorn[standard]==0.55.0

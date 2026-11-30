@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "poetry-transformer"
+version = "0.1.0"
+description = "Poet-conditioned Malayalam character transformer, compared with the malayalam-poetry LSTM."
+requires-python = ">=3.11"
+# Dependencies are installed from the requirements-*.txt files, not pinned here.
+dependencies = []
+
+[tool.setuptools]
+packages = ["poetry_transformer"]

@@ -1,0 +1,4 @@
+# Everything to run the tests (serving requirements plus test tools)
+-r requirements-serve.txt
+httpx==0.29.0
+pytest==9.2.0
