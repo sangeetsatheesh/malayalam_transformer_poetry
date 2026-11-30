@@ -1,0 +1,89 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796019823.495226   98897 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796019823.525049   98897 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796019824.447933   98897 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796019825.856783   98897 gpu_device.cc:2043] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 19926 MB memory:  -> device: 0, name: NVIDIA GeForce RTX 4090, pci bus id: 0000:01:00.0, compute capability: 8.9
+Epoch 1/60
+I0000 00:00:1796019826.864680   98897 generator_dataset_op.cc:213] Memory patch applied: M_TRIM_THRESHOLD=128 kb was set.
+I0000 00:00:1796019832.405075   99001 service.cc:153] XLA service 0x700990034200 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
+I0000 00:00:1796019832.405108   99001 service.cc:161]   StreamExecutor [0]: NVIDIA GeForce RTX 4090, Compute Capability 8.9 (Driver: 13.5.0; Runtime: 12.9.0; Toolkit: 12.5.0; DNN: 9.28.1)
+I0000 00:00:1796019832.600215   99001 dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
+I0000 00:00:1796019834.160012   99001 cuda_dnn.cc:461] Loaded cuDNN version 92801
+I0000 00:00:1796019836.638310   99116 subprocess_compilation.cc:348] ptxas warning : Registers are spilled to local memory in function 'gemm_fusion_MatMul_1_176', 64 bytes spill stores, 64 bytes spill loads
+
+I0000 00:00:1796019837.070968   99104 subprocess_compilation.cc:348] ptxas warning : Registers are spilled to local memory in function 'gemm_fusion_MatMul_196', 8528 bytes spill stores, 8520 bytes spill loads
+
+I0000 00:00:1796019837.394620   99103 subprocess_compilation.cc:348] ptxas warning : Registers are spilled to local memory in function 'gemm_fusion_MatMul_274', 8316 bytes spill stores, 8372 bytes spill loads
+
+I0000 00:00:1796019838.125899   99114 subprocess_compilation.cc:348] ptxas warning : Registers are spilled to local memory in function 'gemm_fusion_MatMul_1_172', 60 bytes spill stores, 60 bytes spill loads
+
+I0000 00:00:1796019838.357782   99097 subprocess_compilation.cc:348] ptxas warning : Registers are spilled to local memory in function 'gemm_fusion_MatMul_286', 712 bytes spill stores, 712 bytes spill loads
+
+I0000 00:00:1796019838.747952   99113 subprocess_compilation.cc:348] ptxas warning : Registers are spilled to local memory in function 'gemm_fusion_MatMul_1_162', 60 bytes spill stores, 60 bytes spill loads
+
+I0000 00:00:1796019839.319984   99098 subprocess_compilation.cc:348] ptxas warning : Registers are spilled to local memory in function 'gemm_fusion_MatMul_1_174', 64 bytes spill stores, 64 bytes spill loads
+
+I0000 00:00:1796019839.911452   99101 subprocess_compilation.cc:348] ptxas warning : Registers are spilled to local memory in function 'gemm_fusion_MatMul_184', 812 bytes spill stores, 812 bytes spill loads
+
+I0000 00:00:1796019840.228960   99107 subprocess_compilation.cc:348] ptxas warning : Registers are spilled to local memory in function 'gemm_fusion_MatMul_194', 8528 bytes spill stores, 8500 bytes spill loads
+
+I0000 00:00:1796019840.488925   99113 subprocess_compilation.cc:348] ptxas warning : Registers are spilled to local memory in function 'gemm_fusion_MatMul_192', 812 bytes spill stores, 812 bytes spill loads
+
+I0000 00:00:1796019840.590356   99105 subprocess_compilation.cc:348] ptxas warning : Registers are spilled to local memory in function 'gemm_fusion_MatMul_272', 8 bytes spill stores, 8 bytes spill loads
+
+I0000 00:00:1796019840.737190   99103 subprocess_compilation.cc:348] ptxas warning : Registers are spilled to local memory in function 'gemm_fusion_MatMul_272', 1268 bytes spill stores, 1012 bytes spill loads
+
+I0000 00:00:1796019840.994147   99105 subprocess_compilation.cc:348] ptxas warning : Registers are spilled to local memory in function 'gemm_fusion_MatMul_276', 712 bytes spill stores, 712 bytes spill loads
+
+I0000 00:00:1796019841.955850   99102 subprocess_compilation.cc:348] ptxas warning : Registers are spilled to local memory in function 'gemm_fusion_MatMul_1_218', 544 bytes spill stores, 544 bytes spill loads
+
+I0000 00:00:1796019845.430119   99085 subprocess_compilation.cc:348] ptxas warning : Registers are spilled to local memory in function 'input_add_transpose_fusion_16', 100 bytes spill stores, 100 bytes spill loads
+
+I0000 00:00:1796019854.537821   99001 subprocess_compilation.cc:348] ptxas warning : Registers are spilled to local memory in function 'input_add_transpose_fusion_15', 100 bytes spill stores, 100 bytes spill loads
+ptxas warning : Registers are spilled to local memory in function 'fusion_1324', 328 bytes spill stores, 328 bytes spill loads
+ptxas warning : Registers are spilled to local memory in function 'input_add_transpose_fusion_16', 100 bytes spill stores, 100 bytes spill loads
+ptxas warning : Registers are spilled to local memory in function 'fusion_3272', 380 bytes spill stores, 380 bytes spill loads
+ptxas warning : Registers are spilled to local memory in function 'fusion_3271', 256 bytes spill stores, 256 bytes spill loads
+
+I0000 00:00:1796019854.665102   99001 device_compiler.h:208] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+W0000 00:00:1796019972.961474   98999 assert_op.cc:39] Ignoring Assert operator compile_loss/sparse_categorical_crossentropy/SparseSoftmaxCrossEntropyWithLogits/assert_equal_1/Assert/Assert
+I0000 00:00:1796019975.166630   98999 subprocess_compilation.cc:348] ptxas warning : Registers are spilled to local memory in function 'fusion_296', 380 bytes spill stores, 380 bytes spill loads
+
+W0000 00:00:1796019975.581257   98999 assert_op.cc:39] Ignoring Assert operator compile_loss/sparse_categorical_crossentropy/SparseSoftmaxCrossEntropyWithLogits/assert_equal_1/Assert/Assert
+I0000 00:00:1796019975.600130   98999 dot_merger.cc:481] Merging Dots in computation: a_inference_one_step_on_data_29312__.118
+I0000 00:00:1796019976.894082   99668 subprocess_compilation.cc:348] ptxas warning : Registers are spilled to local memory in function 'gemm_fusion_MatMul_96', 816 bytes spill stores, 816 bytes spill loads
+
+I0000 00:00:1796019977.185564   99683 subprocess_compilation.cc:348] ptxas warning : Registers are spilled to local memory in function 'gemm_fusion_MatMul_98', 896 bytes spill stores, 896 bytes spill loads
+
+1000/1000 - 153s - 153ms/step - loss: 2.6836 - val_loss: 2.2013 - learning_rate: 0.0010
+Epoch 2/60
+1000/1000 - 118s - 118ms/step - loss: 2.0129 - val_loss: 1.8031 - learning_rate: 0.0010
+Epoch 3/60
+1000/1000 - 118s - 118ms/step - loss: 1.7650 - val_loss: 1.6893 - learning_rate: 0.0010
+Epoch 4/60
+1000/1000 - 117s - 117ms/step - loss: 1.6520 - val_loss: 1.6404 - learning_rate: 0.0010
+Epoch 5/60
+1000/1000 - 118s - 118ms/step - loss: 1.5832 - val_loss: 1.6107 - learning_rate: 0.0010
+Epoch 6/60
+1000/1000 - 117s - 117ms/step - loss: 1.5349 - val_loss: 1.6009 - learning_rate: 0.0010
+Epoch 7/60
+1000/1000 - 118s - 118ms/step - loss: 1.4973 - val_loss: 1.5905 - learning_rate: 0.0010
+Epoch 8/60
+1000/1000 - 117s - 117ms/step - loss: 1.4671 - val_loss: 1.5826 - learning_rate: 0.0010
+Epoch 9/60
+1000/1000 - 118s - 118ms/step - loss: 1.4429 - val_loss: 1.5864 - learning_rate: 0.0010
+Epoch 10/60
+1000/1000 - 117s - 117ms/step - loss: 1.4209 - val_loss: 1.5792 - learning_rate: 0.0010
+Epoch 11/60
+1000/1000 - 118s - 118ms/step - loss: 1.4014 - val_loss: 1.5878 - learning_rate: 0.0010
+Epoch 12/60
+1000/1000 - 118s - 118ms/step - loss: 1.3841 - val_loss: 1.5882 - learning_rate: 0.0010
+Epoch 13/60
+1000/1000 - 117s - 117ms/step - loss: 1.3395 - val_loss: 1.5848 - learning_rate: 5.0000e-04
+Epoch 14/60
+1000/1000 - 118s - 118ms/step - loss: 1.3247 - val_loss: 1.5914 - learning_rate: 5.0000e-04
+Epoch 15/60
+1000/1000 - 117s - 117ms/step - loss: 1.2973 - val_loss: 1.5897 - learning_rate: 2.5000e-04
+val_bpc=2.2783 epochs=15 params=4926315
