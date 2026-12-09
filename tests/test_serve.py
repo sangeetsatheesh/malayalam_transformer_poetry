@@ -56,7 +56,9 @@ def test_unknown_poet_is_400(client):
 
 
 def test_rate_limit_is_429_per_ip(tiny_transformer_run, seed):
-    c = TestClient(create_app(tiny_transformer_run))
+    # The limit is set here so the test holds whatever the library's default is (10 up to
+    # malayalam_poetry v2.0.0, 20 from v2.1.0).
+    c = TestClient(create_app(tiny_transformer_run, rate_per_min=10))
     body = {"poet": "ulloor", "seed": seed, "length": 5}
     for _ in range(10):
         assert post(c, body, "1.2.3.4").status_code == 200
